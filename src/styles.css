@@ -814,7 +814,7 @@ form label {
 
 button[type="submit"] {
   padding: 10px 15px;
-  border: 0;
+  border: 1px solid #55745f;
   border-radius: 6px;
   background: #55745f;
   color: #fff;
@@ -822,15 +822,38 @@ button[type="submit"] {
   font-weight: 600;
   box-shadow: 0 3px 7px #405d451e;
   cursor: pointer;
+  transition: 200ms ease-in-out;
+}
+
+button[type="submit"]:hover {
+  border: 1px solid #55745f;
+  border-radius: 6px;
+  background: #fff;
+  color: #55745f;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 button[type="reset"] {
   padding: 10px 15px;
-  border: 1px solid black;
+  border: 1px solid rgba(0, 0, 0, 0.4);
   border-radius: 6px;
   color: black;
   font-size: 11px;
   font-weight: 600;
   box-shadow: 0 3px 7px #405d451e;
   cursor: pointer;
+  transition: 200ms ease-in-out;
+}
+
+button[type="reset"]:hover {
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 3px 7px #405d451e;
+  cursor: pointer;
+  background-color: rgb(206, 8, 8);
 }

@@ -1,12 +1,23 @@
-const newTaskBtn = document.querySelector(".primary-button");
-const formContainer = document.querySelector("#form-container");
-console.log(newTaskBtn);
+import { forms } from "./data/enum.js";
 
-newTaskBtn.addEventListener("click", () => {
-  showForm();
+const newTaskBtn = document.querySelector(".primary-button");
+const newCatBtn = document.querySelector(".icon-button");
+const formContainer = document.querySelector("#form-container");
+console.log(newCatBtn);
+
+newTaskBtn.addEventListener("click", (e) => {
+  const target = e.target;
+  showForm(target);
 });
 
-function showForm() {
+newCatBtn.addEventListener("click", (e) => {
+  const target = e.target;
+  showForm(target);
+});
+
+function showForm(target) {
+  renderForm(target);
+
   const formIsOpen = formContainer.classList.contains("is-open");
 
   if (formIsOpen) {
@@ -17,4 +28,18 @@ function showForm() {
 
   formContainer.classList.remove("is-closed");
   formContainer.classList.add("is-open");
+}
+
+function renderForm(target) {
+  let html;
+
+  if (target.classList.contains("primary-button")) {
+    html = forms.newTask;
+  } else if (target.classList.contains("icon-button")) {
+    html = forms.newCategory;
+  } else {
+    return;
+  }
+
+  formContainer.innerHTML = html;
 }
