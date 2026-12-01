@@ -32,8 +32,9 @@ const forms = Object.freeze({
           placeholder="Add a few details"
         ></textarea>
 
-        <button type="submit" id="formSubmit">Save task</button>
-        <button type="reset" id="formReset">Clear form</button>
+        <button type="submit" id="formSubmit" class="new-cat-submit">Save task</button>
+        <button type="reset" id="formReset" class="new-cat-clr">Clear form</button>
+        <button type="button" id="formClose" class="new-cat-clr">Close form</button>
       </form>`,
   newTask: `<form id="task-form">
         <h2>New task</h2>
@@ -109,6 +110,7 @@ const forms = Object.freeze({
 
         <button type="submit" id="formSubmit">Save task</button>
         <button type="reset" id="formReset">Clear form</button>
+        <button type="button" id="formClose" class="new-cat-clr">Close form</button>
       </form> 
 `,
 });

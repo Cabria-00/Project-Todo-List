@@ -1,9 +1,7 @@
-import { forms } from "./data/enum.js";
-
-const newTaskBtn = document.querySelector(".primary-button");
-const newCatBtn = document.querySelector(".icon-button");
-const formContainer = document.querySelector("#form-container");
-console.log(newCatBtn);
+import { forms } from "../data/enum.js";
+import { newCatBtn, newTaskBtn, formContainer } from "../DOM-elem/elem.js";
+import { getFormData } from "../data/get-form-data.js";
+import showDialog from "../dialog/dialog.js";
 
 newTaskBtn.addEventListener("click", (e) => {
   const target = e.target;
@@ -42,4 +40,25 @@ function renderForm(target) {
   }
 
   formContainer.innerHTML = html;
+  addListenersToForm();
+}
+
+function addListenersToForm() {
+  const form = formContainer.querySelector("form");
+  const closeBtn = form.querySelector("#formClose");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    getFormData();
+  });
+
+  form.addEventListener("reset", (e) => {
+    showDialog();
+  });
+
+  closeBtn.addEventListener("click", () => {
+    formContainer.classList.add("is-closed");
+    formContainer.classList.remove("is-open");
+  });
 }

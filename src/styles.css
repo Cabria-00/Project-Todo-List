@@ -767,6 +767,8 @@ select {
 #form-container.is-open {
   display: block;
   animation: slide-in-from-right 300ms ease-out both;
+  z-index: 1001;
+  background-color: #fff;
 }
 
 #form-container.is-closed {
@@ -803,6 +805,7 @@ fieldset {
   gap: 5px;
 
   font-family: Manrope, sans-serif;
+  font-weight: 600;
 }
 
 form label {
@@ -838,15 +841,41 @@ button[type="reset"] {
   padding: 10px 15px;
   border: 1px solid rgba(0, 0, 0, 0.4);
   border-radius: 6px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 3px 7px #405d451e;
+  cursor: pointer;
+  transition: 200ms ease-in-out;
+  background-color: rgb(206, 0, 0);
+}
+
+button[type="reset"]:hover {
+  padding: 10px 15px;
+  border: 1px solid rgb(206, 8, 8);
+  border-radius: 6px;
+  color: rgb(206, 8, 8);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 3px 7px #405d451e;
+  cursor: pointer;
+  background-color: #fff;
+}
+
+button#formClose:hover {
+  padding: 10px 15px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-radius: 6px;
   color: black;
   font-size: 11px;
   font-weight: 600;
   box-shadow: 0 3px 7px #405d451e;
   cursor: pointer;
   transition: 200ms ease-in-out;
+  background-color: #fff;
 }
 
-button[type="reset"]:hover {
+button#formClose {
   padding: 10px 15px;
   border: 1px solid transparent;
   border-radius: 6px;
@@ -855,5 +884,6 @@ button[type="reset"]:hover {
   font-weight: 600;
   box-shadow: 0 3px 7px #405d451e;
   cursor: pointer;
-  background-color: rgb(206, 8, 8);
+  transition: 200ms ease-in-out;
+  background-color: rgba(0, 0, 0, 0.4);
 }

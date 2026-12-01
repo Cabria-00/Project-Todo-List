@@ -1,4 +1,5 @@
 const categories = [{ id: "work", name: "Work", icon: "▦" }];
+
 const tasks = [
   {
     id: "task-1",
