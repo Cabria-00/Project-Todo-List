@@ -1,7 +1,9 @@
 import { forms } from "../data/enum.js";
 import { newCatBtn, newTaskBtn, formContainer } from "../DOM-elem/elem.js";
-import { getFormData } from "../data/get-form-data.js";
+import { addNewCategory, getFormData } from "../data/process-data.js";
 import showDialog from "../dialog/dialog.js";
+import { categories, tasks } from "../data/data.js";
+import { renderCategories } from "../render/render.js";
 
 newTaskBtn.addEventListener("click", (e) => {
   const target = e.target;
@@ -46,11 +48,20 @@ function renderForm(target) {
 function addListenersToForm() {
   const form = formContainer.querySelector("form");
   const closeBtn = form.querySelector("#formClose");
+  const isCatFormOpen = form.closest("#new-category-form");
+  const isTaskFormOpen = form.closest("#task-form");
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    getFormData(form);
+    const data = getFormData(form);
+
+    if (isCatFormOpen) {
+      addNewCategory(data, categories);
+      renderCategories();
+    } else if (isTaskFormOpen) {
+      console.log("Task form data saving is triggered");
+    }
   });
 
   // form.addEventListener("reset", (e) => {

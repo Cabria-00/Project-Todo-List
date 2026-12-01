@@ -1,4 +1,6 @@
-const categories = [{ id: "work", name: "Work", icon: "▦" }];
+const categories = [
+  { id: "self", category: "Self", icon: "▦", description: "Test" },
+];
 
 const tasks = [
   {
@@ -39,3 +41,5 @@ const tasks = [
     steps: [],
   },
 ];
+
+export { categories, tasks };

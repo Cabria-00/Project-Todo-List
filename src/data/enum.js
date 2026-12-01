@@ -15,10 +15,10 @@ const forms = Object.freeze({
   newCategory: `<form id="new-category-form">
         <h2>New Category</h2>
 
-        <label for="Category">Category name</label>
+        <label for="category">Category name</label>
         <input
-          id="Category"
-          name="title"
+          id="category"
+          name="category"
           type="text"
           placeholder="e.g. Work"
           required
