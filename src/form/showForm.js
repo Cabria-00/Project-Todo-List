@@ -50,12 +50,12 @@ function addListenersToForm() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    getFormData();
+    getFormData(form);
   });
 
-  form.addEventListener("reset", (e) => {
-    showDialog();
-  });
+  // form.addEventListener("reset", (e) => {
+  //   showDialog();
+  // });
 
   closeBtn.addEventListener("click", () => {
     formContainer.classList.add("is-closed");
