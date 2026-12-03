@@ -1,10 +1,16 @@
 import { categories, tasks } from "../data/data.js";
 import { categoryNav } from "../DOM-elem/elem.js";
+import {
+  getTasksFromLocalStorage,
+  getCatFromLocalStorage,
+} from "../local-storage/localStorage.js";
 
 function renderCategories() {
   const frag = document.createDocumentFragment();
+  const cat = getCatFromLocalStorage();
+  console.log(cat);
 
-  categories.forEach((category) => {
+  cat.forEach((category) => {
     const link = document.createElement("a");
     link.classList.add("category-link");
     link.href = `#${category.id}`;

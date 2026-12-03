@@ -1,6 +1,10 @@
 import showDialog from "../dialog/dialog.js";
-import { renderCategories } from "../render/render.js";
+import {
+  saveCatToLocalStorage,
+  getCatFromLocalStorage,
+} from "../local-storage/localStorage.js";
 import { Category } from "./classes.js";
+import { renderCategories } from "../render/render.js";
 
 function getFormData(formElem) {
   const formData = new FormData(formElem);
@@ -8,15 +12,16 @@ function getFormData(formElem) {
   const data = Object.fromEntries(formData);
   showDialog();
   formElem.reset();
-  console.log(data);
 
   return data;
 }
 
-function addNewCategory(data, array) {
-  const obj = new Category(data.category, data.description, (data.icon = "▦"));
-  console.log(obj);
-  array.push(obj);
+function addNewCategory(data) {
+  const obj = new Category(data.category, data.description, "▦");
+  const categories = getCatFromLocalStorage();
+  categories.push(obj);
+  saveCatToLocalStorage(categories);
+  renderCategories();
 }
 
 export { getFormData, addNewCategory };
