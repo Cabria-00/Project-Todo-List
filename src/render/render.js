@@ -1,14 +1,20 @@
 import { categories, tasks } from "../data/data.js";
-import { categoryNav } from "../DOM-elem/elem.js";
+import { main, categoryNav } from "../DOM-elem/elem.js";
 import {
   getTasksFromLocalStorage,
   getCatFromLocalStorage,
 } from "../local-storage/localStorage.js";
 
+const pageTitle = main.querySelector("#page-title");
+const breadcrumb = main.querySelector(".breadcrumb strong");
+const dateLabel = main.querySelector("p.date-label");
+console.log(dateLabel);
+
+console.log(pageTitle);
+
 function renderCategories() {
   const frag = document.createDocumentFragment();
   const cat = getCatFromLocalStorage();
-  console.log(cat);
 
   cat.forEach((category) => {
     const link = document.createElement("a");
@@ -20,6 +26,7 @@ function renderCategories() {
     icon.textContent = category.icon ?? "◌";
 
     const name = document.createElement("span");
+    name.classList.add("category-name");
     name.textContent = category.category;
 
     const count = document.createElement("span");
@@ -33,4 +40,22 @@ function renderCategories() {
   categoryNav.replaceChildren(frag);
 }
 
-export { renderCategories };
+function updatePageTitle(elemName) {
+  pageTitle.textContent = elemName;
+}
+function updateBreadcrumb(elemName) {
+  breadcrumb.textContent = elemName;
+}
+
+function updateDate() {
+  dateLabel.textContent = new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  })
+    .format(new Date())
+    .toUpperCase();
+}
+
+console.log(new Date(2020, 5, 19, 65));
+export { renderCategories, updatePageTitle, updateBreadcrumb, updateDate };
