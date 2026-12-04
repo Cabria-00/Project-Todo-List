@@ -1,8 +1,13 @@
 import { forms } from "../data/enum.js";
 import { newCatBtn, newTaskBtn, formContainer } from "../DOM-elem/elem.js";
-import { addNewCategory, getFormData } from "../data/process-data.js";
+import {
+  addNewCategory,
+  getFormData,
+  addNewTask,
+} from "../data/process-data.js";
 import showDialog from "../dialog/dialog.js";
 import { categories, tasks } from "../data/data.js";
+import { renderCategoryOptions } from "../render/render.js";
 
 newTaskBtn.addEventListener("click", (e) => {
   const target = e.target;
@@ -40,6 +45,10 @@ function renderForm(target) {
   }
 
   formContainer.innerHTML = html;
+
+  if (target.classList.contains("primary-button")) {
+    renderCategoryOptions();
+  } // Adds existing categories as options on the new task form
   addListenersToForm();
 }
 
@@ -55,15 +64,11 @@ function addListenersToForm() {
     const data = getFormData(form);
 
     if (isCatFormOpen) {
-      addNewCategory(data, categories);
+      addNewCategory(data);
     } else if (isTaskFormOpen) {
-      console.log("Task form data saving is triggered");
+      addNewTask(data);
     }
   });
-
-  // form.addEventListener("reset", (e) => {
-  //   showDialog();
-  // });
 
   closeBtn.addEventListener("click", () => {
     formContainer.classList.add("is-closed");

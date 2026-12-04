@@ -1,5 +1,5 @@
 import { categories, tasks, progressQuotes } from "../data/data.js";
-import { main, categoryNav } from "../DOM-elem/elem.js";
+import { main, categoryNav, formContainer } from "../DOM-elem/elem.js";
 import {
   getTasksFromLocalStorage,
   getCatFromLocalStorage,
@@ -9,10 +9,6 @@ const pageTitle = main.querySelector("#page-title");
 const breadcrumb = main.querySelector(".breadcrumb strong");
 const dateLabel = main.querySelector("p.date-label");
 const pageSubtitle = main.querySelector(".page-subtitle");
-
-console.log(dateLabel);
-
-console.log(pageTitle);
 
 function renderCategories() {
   const frag = document.createDocumentFragment();
@@ -64,10 +60,30 @@ function updateQoute() {
   pageSubtitle.textContent = progressQuotes[randNum];
 }
 
+function getCategoryNames() {
+  const catNames = getCatFromLocalStorage().map((cat) => cat.category);
+  return catNames;
+}
+
+function renderCategoryOptions() {
+  const selectContainer = formContainer.querySelector("select");
+  const catName = getCategoryNames();
+  const frag = document.createDocumentFragment();
+  catName.forEach((catName) => {
+    const opt = document.createElement("option");
+    opt.setAttribute("value", catName.toLowerCase());
+    opt.textContent = catName;
+
+    frag.appendChild(opt);
+  });
+  selectContainer.appendChild(frag);
+}
+
 export {
   renderCategories,
   updatePageTitle,
   updateBreadcrumb,
   updateDate,
   updateQoute,
+  renderCategoryOptions,
 };

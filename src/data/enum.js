@@ -1,3 +1,5 @@
+import { renderCategoryOptions } from "../render/render.js";
+
 const enumPriority = Object.freeze({
   high: "High",
   medium: "Medium",
@@ -42,7 +44,7 @@ const forms = Object.freeze({
         <label for="task-title">Task name</label>
         <input
           id="task-title"
-          name="title"
+          name="task-title"
           type="text"
           placeholder="e.g. Prepare sales report"
           required
@@ -51,7 +53,7 @@ const forms = Object.freeze({
         <label for="task-description">Description</label>
         <textarea
           id="task-description"
-          name="description"
+          name="task-description"
           rows="3"
           placeholder="Add a few details"
         ></textarea>
@@ -59,10 +61,6 @@ const forms = Object.freeze({
         <label for="task-category">Category</label>
         <select id="task-category" name="categoryId" required>
           <option value="">Choose a category</option>
-          <option value="work">Work</option>
-          <option value="family">Family</option>
-          <option value="hobbies">Hobbies</option>
-          <option value="personal">Personal</option>
         </select>
 
         <label for="task-priority">Priority</label>

@@ -3,7 +3,7 @@ import {
   saveCatToLocalStorage,
   getCatFromLocalStorage,
 } from "../local-storage/localStorage.js";
-import { Category } from "./classes.js";
+import { Category, Task } from "./classes.js";
 import { renderCategories } from "../render/render.js";
 
 function getFormData(formElem) {
@@ -24,4 +24,13 @@ function addNewCategory(data) {
   renderCategories();
 }
 
-export { getFormData, addNewCategory };
+function addNewTask(data) {
+  console.log(data);
+  console.table(data);
+
+  const obj = new Task(data);
+
+  console.table(obj);
+}
+
+export { getFormData, addNewCategory, addNewTask };
