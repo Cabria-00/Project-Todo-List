@@ -1,4 +1,4 @@
-import { categories, tasks } from "../data/data.js";
+import { categories, tasks, progressQuotes } from "../data/data.js";
 import { main, categoryNav } from "../DOM-elem/elem.js";
 import {
   getTasksFromLocalStorage,
@@ -8,6 +8,8 @@ import {
 const pageTitle = main.querySelector("#page-title");
 const breadcrumb = main.querySelector(".breadcrumb strong");
 const dateLabel = main.querySelector("p.date-label");
+const pageSubtitle = main.querySelector(".page-subtitle");
+
 console.log(dateLabel);
 
 console.log(pageTitle);
@@ -57,5 +59,15 @@ function updateDate() {
     .toUpperCase();
 }
 
-console.log(new Date(2020, 5, 19, 65));
-export { renderCategories, updatePageTitle, updateBreadcrumb, updateDate };
+function updateQoute() {
+  const randNum = Math.floor(Math.random() * progressQuotes.length);
+  pageSubtitle.textContent = progressQuotes[randNum];
+}
+
+export {
+  renderCategories,
+  updatePageTitle,
+  updateBreadcrumb,
+  updateDate,
+  updateQoute,
+};

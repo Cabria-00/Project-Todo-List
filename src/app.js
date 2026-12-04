@@ -5,6 +5,7 @@ import {
   updatePageTitle,
   updateBreadcrumb,
   updateDate,
+  updateQoute,
 } from "./render/render.js";
 import {
   getCatFromLocalStorage,
@@ -24,4 +25,5 @@ categoryNav.addEventListener("click", (e) => {
 
   updatePageTitle(categoryName);
   updateBreadcrumb(categoryName);
+  updateQoute();
 });

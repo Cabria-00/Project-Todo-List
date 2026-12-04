@@ -42,4 +42,27 @@ const tasks = [
   },
 ];
 
-export { categories, tasks };
+const progressQuotes = [
+  "A little progress goes a long way.",
+  "Small steps still move you forward.",
+  "Every step counts.",
+  "Keep going; you’re getting there.",
+  "Progress grows one choice at a time.",
+  "You don’t have to do it all today.",
+  "A steady pace is still a strong pace.",
+  "Today’s effort builds tomorrow’s progress.",
+  "One small win can change your whole day.",
+  "Keep showing up for yourself.",
+  "Big things begin with small steps.",
+  "You’re further along than you think.",
+  "Do what you can, one thing at a time.",
+  "Slow progress is still progress.",
+  "Each task you finish is a step forward.",
+  "Your effort matters, even when it feels small.",
+  "Start where you are and take the next step.",
+  "Little by little, you’re making it happen.",
+  "Celebrate the steps, not just the finish line.",
+  "You can make progress at your own pace.",
+];
+
+export { categories, tasks, progressQuotes };
