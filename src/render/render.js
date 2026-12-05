@@ -38,13 +38,156 @@ function renderCategories() {
   categoryNav.replaceChildren(frag);
 }
 
-function renderTasks(){
+function renderTasks() {
+  const taskContainer = document.querySelector(".task-list");
+  const activeCategory = categoryNav
+    .querySelector(".isActive .category-name")
+    ?.textContent.trim()
+    .toLowerCase();
+
+  if (!taskContainer) return;
+
+  const tasks = getTasksFromLocalStorage() ?? [];
+  const visibleTasks =
+    !activeCategory || activeCategory === "all"
+      ? tasks
+      : tasks.filter((task) => task.categoryId === activeCategory);
+
   const frag = document.createDocumentFragment();
-  const tasks = getTasksFromLocalStorage();
 
-  task.forEach((task)=>{
+  for (const task of visibleTasks) {
+    const card = document.createElement("article");
+    card.className = "task-card";
 
-  })
+    const taskCheckLabel = document.createElement("label");
+    taskCheckLabel.className = "task-check";
+
+    const taskCheck = document.createElement("input");
+    taskCheck.type = "checkbox";
+    taskCheck.checked = Boolean(task.completed);
+    taskCheck.setAttribute("aria-label", `Mark ${task.title} complete`);
+
+    const taskCheckSpan = document.createElement("span");
+    taskCheckLabel.append(taskCheck, taskCheckSpan);
+
+    const body = document.createElement("div");
+    body.className = "task-body";
+
+    const titleRow = document.createElement("div");
+    titleRow.className = "task-title-row";
+
+    const title = document.createElement("h2");
+    title.textContent = task.title;
+
+    const priority = document.createElement("span");
+    const priorityName = (task.priority || "medium").toLowerCase();
+    priority.className = `priority ${priorityName}`;
+    priority.textContent =
+      priorityName.charAt(0).toUpperCase() + priorityName.slice(1);
+
+    titleRow.append(title, priority);
+    body.append(titleRow);
+
+    if (task.description) {
+      const description = document.createElement("p");
+      description.className = "task-description";
+      description.textContent = task.description;
+      body.append(description);
+    }
+
+    const meta = document.createElement("div");
+    meta.className = "task-meta";
+
+    if (task.dueDate) {
+      const dueDate = document.createElement("span");
+      dueDate.className = "due-date";
+
+      const dateIcon = document.createElement("span");
+      dateIcon.textContent = "◷";
+
+      const dateText = document.createElement("span");
+      const parsedDate = new Date(`${task.dueDate}T00:00:00`);
+      dateText.textContent = Number.isNaN(parsedDate.getTime())
+        ? task.dueDate
+        : parsedDate.toLocaleDateString(undefined, {
+            month: "short",
+            day: "numeric",
+          });
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (!task.completed && parsedDate < today) {
+        dueDate.classList.add("overdue");
+      }
+
+      dueDate.append(dateIcon, dateText);
+      meta.append(dueDate);
+    }
+
+    const steps = Array.isArray(task.steps) ? task.steps : [];
+    const completedSteps = steps.filter((step) => step.completed).length;
+
+    if (task.dueDate && steps.length) {
+      const divider = document.createElement("span");
+      divider.className = "meta-divider";
+      meta.append(divider);
+    }
+
+    if (steps.length) {
+      const checklistCount = document.createElement("span");
+      checklistCount.className = "checklist-count";
+      checklistCount.textContent = `▤ ${completedSteps} of ${steps.length} steps`;
+      meta.append(checklistCount);
+    }
+
+    if (meta.childElementCount) {
+      body.append(meta);
+    }
+
+    const checklist = document.createElement("div");
+    checklist.className = "checklist";
+
+    for (const [index, step] of steps.entries()) {
+      const label = document.createElement("label");
+      label.className = "checklist-item";
+      if (step.completed) label.classList.add("completed");
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = Boolean(step.completed);
+      checkbox.dataset.taskId = task.id;
+      checkbox.dataset.stepIndex = index;
+
+      const checkMark = document.createElement("span");
+      checkMark.className = "small-check";
+
+      const stepText = document.createElement("span");
+      stepText.textContent = step.text;
+
+      label.append(checkbox, checkMark, stepText);
+      checklist.append(label);
+    }
+
+    const addStepButton = document.createElement("button");
+    addStepButton.className = "add-step";
+    addStepButton.type = "button";
+    addStepButton.textContent = "＋ Add a step";
+    addStepButton.dataset.taskId = task.id;
+    checklist.append(addStepButton);
+
+    body.append(checklist);
+
+    const menuButton = document.createElement("button");
+    menuButton.className = "task-menu";
+    menuButton.type = "button";
+    menuButton.setAttribute("aria-label", `More options for ${task.title}`);
+    menuButton.textContent = "•••";
+
+    card.append(taskCheckLabel, body, menuButton);
+    frag.append(card);
+  }
+
+  taskContainer.replaceChildren(frag);
 }
 function updatePageTitle(elemName) {
   pageTitle.textContent = elemName;
@@ -87,20 +230,14 @@ function renderCategoryOptions() {
   selectContainer.appendChild(frag);
 }
 
-function setActiveCategories(elemName){
-  const allCategories = categoryNav.querySelectorAll(".category-link")
-  console.log(allCategories);
-  allCategories.forEach((cat)=>{
-    cat.classList.remove("isActive")
-  })
+function setActiveCategories(elemName) {
+  const allCategories = categoryNav.querySelectorAll(".category-link");
+  allCategories.forEach((cat) => {
+    cat.classList.remove("isActive");
+  });
 
-  console.log(elemName)
-  
-
-  elemName.classList.add("isActive")
+  elemName.classList.add("isActive");
 }
-
-
 
 export {
   renderCategories,
@@ -109,5 +246,6 @@ export {
   updateDate,
   updateQoute,
   renderCategoryOptions,
-  setActiveCategories
+  setActiveCategories,
+  renderTasks,
 };
