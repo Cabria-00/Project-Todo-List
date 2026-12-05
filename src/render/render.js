@@ -3,21 +3,51 @@ import { main, categoryNav, formContainer } from "../DOM-elem/elem.js";
 import {
   getTasksFromLocalStorage,
   getCatFromLocalStorage,
+  saveCatToLocalStorage,
+  saveTasksToLocalStorage,
 } from "../local-storage/localStorage.js";
 
 const pageTitle = main.querySelector("#page-title");
 const breadcrumb = main.querySelector(".breadcrumb strong");
 const dateLabel = main.querySelector("p.date-label");
 const pageSubtitle = main.querySelector(".page-subtitle");
+let categoryEditMode = false;
+
+function countTasksForCategory(
+  category,
+  taskList = getTasksFromLocalStorage(),
+) {
+  const categoryIds = new Set(
+    [category.id, category.category]
+      .filter(Boolean)
+      .map((id) => String(id).trim().toLowerCase()),
+  );
+
+  return taskList.filter((task) =>
+    categoryIds.has(
+      String(task.categoryId ?? "")
+        .trim()
+        .toLowerCase(),
+    ),
+  ).length;
+}
 
 function renderCategories() {
   const frag = document.createDocumentFragment();
   const cat = getCatFromLocalStorage();
+  const taskList = getTasksFromLocalStorage();
+  const activeCategoryId =
+    categoryNav.querySelector(".isActive")?.dataset.categoryId;
 
   cat.forEach((category) => {
+    const row = document.createElement("div");
+    row.className = "category-row";
+
     const link = document.createElement("a");
     link.classList.add("category-link");
     link.href = `#${category.id}`;
+    link.dataset.categoryId = category.id;
+    if (category.id === activeCategoryId) link.classList.add("isActive");
 
     const icon = document.createElement("span");
     icon.classList.add("category-icon");
@@ -27,15 +57,70 @@ function renderCategories() {
     name.classList.add("category-name");
     name.textContent = category.category;
 
-    const count = document.createElement("span");
-    count.classList.add("category-count");
-    count.textContent = "Later"; // Replace with a task count when ready
+    link.append(icon, name);
 
-    link.append(icon, name, count);
-    frag.appendChild(link);
+    if (categoryEditMode) {
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "category-delete-button";
+      deleteButton.type = "button";
+      deleteButton.dataset.categoryId = category.id;
+      deleteButton.setAttribute(
+        "aria-label",
+        `Delete ${category.category} category`,
+      );
+      deleteButton.title = `Delete ${category.category}`;
+      deleteButton.textContent = "🗑";
+      row.append(link, deleteButton);
+    } else {
+      const count = document.createElement("span");
+      count.classList.add("category-count");
+      count.textContent = countTasksForCategory(category, taskList);
+      link.append(count);
+      row.append(link);
+    }
+
+    frag.appendChild(row);
   });
 
   categoryNav.replaceChildren(frag);
+}
+
+function toggleCategoryEditMode() {
+  categoryEditMode = !categoryEditMode;
+  renderCategories();
+}
+
+function deleteCategory(target) {
+  const button = target.closest(".category-delete-button");
+  if (!button) return null;
+
+  const categories = getCatFromLocalStorage();
+  const deletedCategory = categories.find(
+    (category) => category.id === button.dataset.categoryId,
+  );
+  if (!deletedCategory) return null;
+
+  const remainingCategories = categories.filter(
+    (category) => category.id !== button.dataset.categoryId,
+  );
+  saveCatToLocalStorage(remainingCategories);
+
+  const deletedCategoryIds = new Set(
+    [deletedCategory.id, deletedCategory.category]
+      .filter(Boolean)
+      .map((id) => String(id).trim().toLowerCase()),
+  );
+  const remainingTasks = getTasksFromLocalStorage().filter((task) => {
+    const taskCategoryId = String(task.categoryId ?? "")
+      .trim()
+      .toLowerCase();
+    return !deletedCategoryIds.has(taskCategoryId);
+  });
+  saveTasksToLocalStorage(remainingTasks);
+
+  renderCategories();
+
+  return deletedCategory;
 }
 
 function renderTasks() {
@@ -58,6 +143,11 @@ function renderTasks() {
   for (const task of visibleTasks) {
     const card = document.createElement("article");
     card.className = "task-card";
+
+    const taskSteps = Array.isArray(task.steps) ? task.steps : [];
+    if (taskSteps.length === 0) {
+      card.classList.add("compact-card");
+    }
 
     const taskCheckLabel = document.createElement("label");
     taskCheckLabel.className = "task-check";
@@ -124,7 +214,7 @@ function renderTasks() {
       meta.append(dueDate);
     }
 
-    const steps = Array.isArray(task.steps) ? task.steps : [];
+    const steps = taskSteps;
     const completedSteps = steps.filter((step) => step.completed).length;
 
     if (task.dueDate && steps.length) {
@@ -162,6 +252,7 @@ function renderTasks() {
       checkMark.className = "small-check";
 
       const stepText = document.createElement("span");
+      stepText.className = "checklist-text";
       stepText.textContent = step.text;
 
       label.append(checkbox, checkMark, stepText);
@@ -239,8 +330,45 @@ function setActiveCategories(elemName) {
   elemName.classList.add("isActive");
 }
 
+function setCompleted(target) {
+  // Ignore anything except a checkbox
+  if (!(target instanceof HTMLInputElement) || target.type !== "checkbox")
+    return;
+
+  // Checklist step checkbox
+  const checklistItem = target.closest(".checklist-item");
+  if (checklistItem) {
+    checklistItem.classList.toggle("completed", target.checked);
+    return;
+  }
+
+  // Main task checkbox
+  const taskCard = target.closest(".task-card");
+  if (taskCard && target.closest(".task-check")) {
+    taskCard.classList.toggle("completed", target.checked);
+  }
+} //AI made
+
+function updateChecklistCount(target) {
+  const taskCard = target.closest(".task-card");
+  if (!taskCard) return;
+
+  const steps = taskCard.querySelectorAll(
+    ".checklist-item input[type='checkbox']",
+  );
+  const completedCount = [...steps].filter((step) => step.checked).length;
+  const countElement = taskCard.querySelector(".checklist-count");
+
+  if (countElement) {
+    countElement.textContent = `▤ ${completedCount} of ${steps.length} steps`;
+  }
+} //AI made
+
 export {
   renderCategories,
+  countTasksForCategory,
+  toggleCategoryEditMode,
+  deleteCategory,
   updatePageTitle,
   updateBreadcrumb,
   updateDate,
@@ -248,4 +376,6 @@ export {
   renderCategoryOptions,
   setActiveCategories,
   renderTasks,
+  setCompleted,
+  updateChecklistCount,
 };

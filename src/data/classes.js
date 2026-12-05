@@ -17,13 +17,15 @@ class Task {
     "steps[]": steps = [],
     completed,
   }) {
+    this.id = `task-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     this.title = title;
     this.description = description;
     this.categoryId = categoryId;
     this.priority = priority;
     this.dueDate = dueDate || null;
     this.steps = (Array.isArray(steps) ? steps : [steps])
-      .filter(step => step.trim() !== "");
+      .filter((step) => typeof step === "string" && step.trim() !== "")
+      .map((step) => ({ text: step.trim(), completed: false }));
     this.completed = completed === "true";
   }
 }

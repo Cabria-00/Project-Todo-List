@@ -34,7 +34,28 @@ function addNewTask(data) {
   const tasks = getTasksFromLocalStorage();
   const obj = new Task(data);
   tasks.push(obj);
-  saveTasksToLocalStorage();
+  saveTasksToLocalStorage(tasks);
+  renderCategories();
+  renderTasks();
 }
 
-export { getFormData, addNewCategory, addNewTask };
+function addNewStep(data) {
+  const tasks = getTasksFromLocalStorage();
+  const task = tasks.find((item) => item.id === data.taskId);
+
+  if (!task) return;
+
+  if (!Array.isArray(task.steps)) {
+    task.steps = [];
+  }
+
+  task.steps.push({
+    text: data.stepText.trim(),
+    completed: false,
+  });
+
+  saveTasksToLocalStorage(tasks);
+  renderTasks();
+}
+
+export { getFormData, addNewCategory, addNewTask, addNewStep };

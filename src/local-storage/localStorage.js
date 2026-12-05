@@ -4,8 +4,8 @@ function saveCatToLocalStorage(categoriesToSave = categories) {
   window.localStorage.setItem("categories", JSON.stringify(categoriesToSave));
 }
 
-function saveTasksToLocalStorage() {
-  window.localStorage.setItem("tasks", JSON.stringify(tasks));
+function saveTasksToLocalStorage(tasksToSave = tasks) {
+  window.localStorage.setItem("tasks", JSON.stringify(tasksToSave));
 }
 
 function getCatFromLocalStorage() {

@@ -20,12 +20,12 @@
         <div class="sidebar-heading">
           <span>YOUR CATEGORIES</span>
           <button
-            class="icon-button"
+            class="icon-button category-edit-toggle"
             type="button"
-            aria-label="Add category"
-            title="Add category"
+            aria-label="Edit categories"
+            title="Edit categories"
           >
-            ＋
+            Edit
           </button>
         </div>
         <nav class="category-nav" aria-label="Categories">
@@ -138,13 +138,13 @@
                     ><input type="checkbox" checked /><span
                       class="small-check"
                     ></span
-                    ><span>Create slides</span></label
+                    ><span class="checklist-text">Create slides</span></label
                   ><label class="checklist-item"
                     ><input type="checkbox" /><span class="small-check"></span
-                    ><span>Review sales figures</span></label
+                    ><span class="checklist-text">Review sales figures</span></label
                   ><label class="checklist-item"
                     ><input type="checkbox" /><span class="small-check"></span
-                    ><span>Print handouts</span></label
+                    ><span class="checklist-text">Print handouts</span></label
                   ><button class="add-step" type="button">＋ Add a step</button>
                 </div>
               </div>
@@ -179,10 +179,10 @@
                 <div class="checklist">
                   <label class="checklist-item"
                     ><input type="checkbox" /><span class="small-check"></span
-                    ><span>Write the email</span></label
+                    ><span class="checklist-text">Write the email</span></label
                   ><label class="checklist-item"
                     ><input type="checkbox" /><span class="small-check"></span
-                    ><span>Send the email</span></label
+                    ><span class="checklist-text">Send the email</span></label
                   ><button class="add-step" type="button">＋ Add a step</button>
                 </div>
               </div>
@@ -210,6 +210,15 @@
                   <span class="due-date"><span>◷</span> Dec 2</span
                   ><span class="meta-divider"></span
                   ><span class="checklist-count">▤ 0 steps</span>
+                </div>
+                <div class="checklist">
+                  <button
+                    class="add-step"
+                    type="button"
+                    data-task-id="task-3"
+                  >
+                    ＋ Add a step
+                  </button>
                 </div>
               </div>
               <button

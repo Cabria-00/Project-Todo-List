@@ -36,6 +36,23 @@ const forms = Object.freeze({
         <button type="reset" id="formReset" class="new-cat-clr">Clear form</button>
         <button type="button" id="formClose" class="new-cat-clr">Close form</button>
       </form>`,
+  addStep: `<form id="add-step-form">
+        <h2>Add checklist step</h2>
+
+        <input type="hidden" name="taskId" />
+
+        <label for="new-step-text">Step</label>
+        <input
+          id="new-step-text"
+          name="stepText"
+          type="text"
+          placeholder="e.g. Review the draft"
+          required
+        />
+
+        <button type="submit" id="formSubmit">Add step</button>
+        <button type="button" id="formClose" class="new-cat-clr">Cancel</button>
+      </form>`,
   newTask: `<form id="task-form">
         <h2>New task</h2>
 

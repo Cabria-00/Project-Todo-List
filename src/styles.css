@@ -81,11 +81,36 @@ button {
 .sidebar-heading .icon-button {
   padding: 0 4px;
   color: #8e9990;
-  font-size: 18px;
+  font-size: 12px;
+  font-weight: 600;
 }
 .category-nav {
   display: grid;
   gap: 5px;
+}
+.category-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.category-row .category-link {
+  flex: 1;
+  min-width: 0;
+}
+.category-delete-button {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #b45b52;
+  cursor: pointer;
+}
+.category-delete-button:hover,
+.category-delete-button:focus-visible {
+  background: #faeeec;
 }
 .category-link {
   min-height: 43px;
@@ -508,7 +533,6 @@ button {
 }
 .checklist-item.completed {
   color: #adb4ad;
-  text-decoration: line-through;
 }
 .small-check {
   width: 13px;
@@ -641,6 +665,17 @@ a:focus-visible {
   }
   .category-link {
     justify-content: center;
+    padding: 0;
+  }
+  .category-row {
+    justify-content: center;
+  }
+  .category-row .category-link {
+    flex: 0 0 43px;
+  }
+  .category-delete-button {
+    width: 24px;
+    flex-basis: 24px;
     padding: 0;
   }
   .category-icon {
@@ -888,7 +923,23 @@ button#formClose {
   background-color: rgba(0, 0, 0, 0.4);
 }
 
-.isActive{
-  background-color: #39504265
+.isActive {
+  background-color: #39504265;
+}
 
+.checklist-item.completed .checklist-text {
+  color: #858585;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: currentColor;
+}
+
+.task-card.completed .task-title-row h2 {
+  color: #858585;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.task-card.completed .task-description {
+  color: #858585;
 }

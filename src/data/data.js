@@ -1,6 +1,4 @@
-const categories = [
-  { id: "self", category: "Self", icon: "▦", description: "Test" },
-];
+const categories = [];
 
 const tasks = [
   {
