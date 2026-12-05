@@ -169,6 +169,27 @@ function countTasksForCategory(
   ).length;
 }
 
+function updateAllTasksCount(taskList = getTasksFromLocalStorage()) {
+  const allTasksTab = main.querySelector('.view-tab[data-view="all"]');
+  if (!allTasksTab) return;
+
+  let count = allTasksTab.querySelector(".view-count");
+  if (!count) {
+    count = document.createElement("span");
+    count.className = "view-count";
+    allTasksTab.append(count);
+  }
+
+  const activeCategoryId = categoryNav
+    .querySelector(".category-link.isActive")
+    ?.dataset.categoryId;
+  const total = activeCategoryId
+    ? countTasksForCategory({ id: activeCategoryId }, taskList)
+    : taskList.length;
+
+  count.textContent = String(total);
+}
+
 function renderCategories() {
   const frag = document.createDocumentFragment();
   const cat = getCatFromLocalStorage();
@@ -857,6 +878,7 @@ function renderTasks() {
   }
 
   taskContainer.replaceChildren(frag);
+  updateAllTasksCount(tasks);
   updateTodayProgress();
 }
 function updatePageTitle(elemName) {
@@ -958,6 +980,7 @@ export {
   editCategoryIcon,
   editCategoryName,
   countTasksForCategory,
+  updateAllTasksCount,
   updateTodayProgress,
   updateTaskCompletion,
   updateChecklistCompletion,

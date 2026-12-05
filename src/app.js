@@ -33,6 +33,15 @@ import { categoryNav, categoryEditToggle, main } from "./DOM-elem/elem.js";
 const taskContainer = main.querySelector(".task-list");
 
 renderCategories();
+const firstCategory = categoryNav.querySelector(".category-link");
+if (firstCategory) {
+  setActiveCategories(firstCategory);
+  const firstCategoryName = firstCategory
+    .querySelector(".category-name")
+    .textContent;
+  updatePageTitle(firstCategoryName);
+  updateBreadcrumb(firstCategoryName);
+}
 updateDate();
 renderTasks();
 

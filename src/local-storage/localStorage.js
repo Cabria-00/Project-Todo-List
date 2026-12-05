@@ -10,7 +10,18 @@ function saveTasksToLocalStorage(tasksToSave = tasks) {
 
 function getCatFromLocalStorage() {
   const saved = window.localStorage.getItem("categories");
-  return saved ? JSON.parse(saved) : [];
+  if (saved !== null) return JSON.parse(saved);
+
+  const initialCategories = [
+    {
+      id: "Personal",
+      category: "Personal",
+      description: "",
+      icon: "◌",
+    },
+  ];
+  saveCatToLocalStorage(initialCategories);
+  return initialCategories;
 }
 
 function getTasksFromLocalStorage() {
