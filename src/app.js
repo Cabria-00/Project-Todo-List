@@ -6,6 +6,7 @@ import {
   updateBreadcrumb,
   updateDate,
   updateQoute,
+  setActiveCategories
 } from "./render/render.js";
 import {
   getCatFromLocalStorage,
@@ -19,11 +20,13 @@ updateDate();
 categoryNav.addEventListener("click", (e) => {
   const target = e.target;
   const categoryElem = target.closest(".category-link");
-  const categoryName = categoryElem.querySelector(".category-name").textContent;
+  const categoryName = categoryElem?.querySelector(".category-name").textContent;
 
-  if (!categoryElem) return;
+  if (!categoryElem ) return;
 
   updatePageTitle(categoryName);
   updateBreadcrumb(categoryName);
   updateQoute();
+  setActiveCategories(categoryElem)
 });
+

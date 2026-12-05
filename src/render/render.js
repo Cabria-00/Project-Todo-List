@@ -38,6 +38,14 @@ function renderCategories() {
   categoryNav.replaceChildren(frag);
 }
 
+function renderTasks(){
+  const frag = document.createDocumentFragment();
+  const tasks = getTasksFromLocalStorage();
+
+  task.forEach((task)=>{
+
+  })
+}
 function updatePageTitle(elemName) {
   pageTitle.textContent = elemName;
 }
@@ -79,6 +87,21 @@ function renderCategoryOptions() {
   selectContainer.appendChild(frag);
 }
 
+function setActiveCategories(elemName){
+  const allCategories = categoryNav.querySelectorAll(".category-link")
+  console.log(allCategories);
+  allCategories.forEach((cat)=>{
+    cat.classList.remove("isActive")
+  })
+
+  console.log(elemName)
+  
+
+  elemName.classList.add("isActive")
+}
+
+
+
 export {
   renderCategories,
   updatePageTitle,
@@ -86,4 +109,5 @@ export {
   updateDate,
   updateQoute,
   renderCategoryOptions,
+  setActiveCategories
 };

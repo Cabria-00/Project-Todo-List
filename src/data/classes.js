@@ -9,26 +9,22 @@ class Category {
 
 class Task {
   constructor({
-    id,
+    "task-title": title,
+    "task-description": description = "",
     categoryId,
-    taskName,
-    description = "",
     priority = "medium",
-    dueDate = null,
-    completed = false,
-    steps = [],
+    dueDate = "",
+    "steps[]": steps = [],
+    completed,
   }) {
-    this.id = id;
-    this.categoryId = categoryId;
-    this.taskName = taskName;
+    this.title = title;
     this.description = description;
+    this.categoryId = categoryId;
     this.priority = priority;
-    this.dueDate = dueDate;
-    this.completed = completed;
-    this.steps = steps.map((step) => ({
-      text: step.text,
-      completed: step.completed ?? false,
-    }));
+    this.dueDate = dueDate || null;
+    this.steps = (Array.isArray(steps) ? steps : [steps])
+      .filter(step => step.trim() !== "");
+    this.completed = completed === "true";
   }
 }
 

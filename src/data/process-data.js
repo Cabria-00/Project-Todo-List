@@ -8,8 +8,12 @@ import { renderCategories } from "../render/render.js";
 
 function getFormData(formElem) {
   const formData = new FormData(formElem);
-
   const data = Object.fromEntries(formData);
+
+  if(formElem.matches("#task-form")){
+    data["steps[]"] = formData.getAll("steps[]");
+  }
+  
   showDialog();
   formElem.reset();
 
@@ -25,12 +29,11 @@ function addNewCategory(data) {
 }
 
 function addNewTask(data) {
-  console.log(data);
-  console.table(data);
-
+  const tasks = getTasksFromLocalStorage()
   const obj = new Task(data);
+  tasks.push(obj);
+  saveTasksToLocalStorage()
 
-  console.table(obj);
 }
 
 export { getFormData, addNewCategory, addNewTask };

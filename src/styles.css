@@ -887,3 +887,8 @@ button#formClose {
   transition: 200ms ease-in-out;
   background-color: rgba(0, 0, 0, 0.4);
 }
+
+.isActive{
+  background-color: #39504265
+
+}

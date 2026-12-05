@@ -1,5 +1,3 @@
-import { renderCategoryOptions } from "../render/render.js";
-
 const enumPriority = Object.freeze({
   high: "High",
   medium: "Medium",
