@@ -656,7 +656,7 @@ button {
   position: absolute;
   top: calc(100% + 5px);
   right: 0;
-  width: 128px;
+  width: 170px;
   padding: 5px;
   display: grid;
   gap: 3px;
@@ -683,57 +683,6 @@ button {
 }
 .task-action-menu .delete-task {
   color: #b45b52;
-}
-.task-edit-title,
-.task-edit-description,
-.task-edit-due-date,
-.task-edit-priority {
-  min-width: 0;
-  padding: 6px 8px;
-  border: 1px solid #dce4dc;
-  border-radius: 5px;
-  background: #fff;
-  color: #405047;
-  font: inherit;
-  font-size: 11px;
-}
-.task-title-row .task-edit-title {
-  flex: 1;
-  width: 100%;
-  font-size: 13px;
-  font-weight: 600;
-}
-.task-edit-priority {
-  flex: 0 0 105px;
-}
-.task-edit-description {
-  width: 100%;
-  resize: vertical;
-}
-.task-edit-due-date {
-  max-width: 155px;
-}
-.task-edit-actions {
-  display: flex;
-  gap: 7px;
-  margin-top: 12px;
-}
-.task-edit-actions button {
-  padding: 6px 10px;
-  border: 1px solid #dce4dc;
-  border-radius: 5px;
-  background: #fff;
-  color: #536057;
-  font-size: 10px;
-  cursor: pointer;
-}
-.task-edit-actions .task-save {
-  border-color: #52745f;
-  background: #52745f;
-  color: #fff;
-}
-.task-edit-actions button:hover {
-  filter: brightness(0.97);
 }
 .checklist {
   margin: 14px 0 0;

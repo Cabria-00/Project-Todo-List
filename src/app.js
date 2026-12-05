@@ -19,6 +19,8 @@ import {
   updateChecklistCompletion,
   setTaskView,
   toggleTaskMenu,
+  toggleTaskEditMode,
+  toggleStepDeleteMode,
   editTaskField,
   deleteTask,
   deleteTaskStep,
@@ -143,7 +145,7 @@ categoryNav.addEventListener("click", (e) => {
 
 taskContainer.addEventListener("keydown", (e) => {
   const editableTaskField = e.target.closest(
-    ".editable-task-field, .add-due-date",
+    ".editable-task-field",
   );
   if (!editableTaskField || !["Enter", " "].includes(e.key)) return;
 
@@ -154,7 +156,7 @@ taskContainer.addEventListener("keydown", (e) => {
 taskContainer.addEventListener("click", (e) => {
   const target = e.target;
   const editableTaskField = target.closest(
-    ".editable-task-field, .add-due-date",
+    ".editable-task-field",
   );
   if (editableTaskField) {
     editTaskField(editableTaskField);
@@ -170,6 +172,18 @@ taskContainer.addEventListener("click", (e) => {
   const taskMenuButton = target.closest(".task-menu");
   if (taskMenuButton) {
     toggleTaskMenu(taskMenuButton.dataset.taskId);
+    return;
+  }
+
+  const editTaskButton = target.closest(".edit-task");
+  if (editTaskButton) {
+    toggleTaskEditMode(editTaskButton.dataset.taskId);
+    return;
+  }
+
+  const toggleStepDeleteButton = target.closest(".toggle-delete-steps");
+  if (toggleStepDeleteButton) {
+    toggleStepDeleteMode(toggleStepDeleteButton.dataset.taskId);
     return;
   }
 

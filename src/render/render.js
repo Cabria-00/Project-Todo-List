@@ -17,6 +17,8 @@ let activeTaskView = "all";
 let activeTaskSort = "dueDate";
 let sortMenuOpen = false;
 let openTaskMenuId = null;
+const taskEditModeIds = new Set();
+const stepDeleteModeIds = new Set();
 
 function getTasksForProgress() {
   if (window.localStorage.getItem("tasks") === null) {
@@ -451,6 +453,26 @@ function toggleTaskMenu(taskId) {
   renderTasks();
 }
 
+function toggleTaskEditMode(taskId) {
+  if (taskEditModeIds.has(taskId)) {
+    taskEditModeIds.delete(taskId);
+  } else {
+    taskEditModeIds.add(taskId);
+  }
+  openTaskMenuId = null;
+  renderTasks();
+}
+
+function toggleStepDeleteMode(taskId) {
+  if (stepDeleteModeIds.has(taskId)) {
+    stepDeleteModeIds.delete(taskId);
+  } else {
+    stepDeleteModeIds.add(taskId);
+  }
+  openTaskMenuId = null;
+  renderTasks();
+}
+
 function editTaskField(fieldElement) {
   if (!fieldElement || !fieldElement.dataset.taskId || !fieldElement.dataset.taskField) {
     return;
@@ -559,6 +581,8 @@ function deleteTask(taskId) {
   if (remainingTasks.length === tasks.length) return false;
 
   saveTasksToLocalStorage(remainingTasks);
+  taskEditModeIds.delete(taskId);
+  stepDeleteModeIds.delete(taskId);
   openTaskMenuId = null;
   renderCategories();
   renderTasks();
@@ -627,6 +651,8 @@ function renderTasks() {
   const frag = document.createDocumentFragment();
 
   for (const task of visibleTasks) {
+    const taskEditMode = taskEditModeIds.has(task.id);
+    const stepDeleteMode = stepDeleteModeIds.has(task.id);
     const card = document.createElement("article");
     card.className = "task-card";
     if (task.completed) card.classList.add("completed");
@@ -656,34 +682,40 @@ function renderTasks() {
     titleRow.className = "task-title-row";
 
     const title = document.createElement("h2");
-    title.className = "editable-task-field";
+    title.className = taskEditMode ? "editable-task-field" : "";
     title.dataset.taskId = task.id;
     title.dataset.taskField = "title";
     title.dataset.currentValue = task.title;
-    title.tabIndex = 0;
-    title.title = "Click to edit task name";
+    if (taskEditMode) {
+      title.tabIndex = 0;
+      title.title = "Click to edit task name";
+    }
     title.textContent = task.title;
 
     const priorityName = Object.hasOwn(enumPriority, task.priority)
       ? task.priority
       : "medium";
     const priority = document.createElement("span");
-    priority.className = `priority ${priorityName} editable-task-field`;
+    priority.className = `priority ${priorityName}${taskEditMode ? " editable-task-field" : ""}`;
     priority.dataset.taskId = task.id;
     priority.dataset.taskField = "priority";
     priority.dataset.currentValue = priorityName;
-    priority.tabIndex = 0;
-    priority.title = "Click to edit priority";
+    if (taskEditMode) {
+      priority.tabIndex = 0;
+      priority.title = "Click to edit priority";
+    }
     priority.textContent = enumPriority[priorityName];
 
     titleRow.append(title, priority);
     const description = document.createElement("p");
-    description.className = "task-description editable-task-field";
+    description.className = `task-description${taskEditMode ? " editable-task-field" : ""}`;
     description.dataset.taskId = task.id;
     description.dataset.taskField = "description";
     description.dataset.currentValue = task.description || "";
-    description.tabIndex = 0;
-    description.title = "Click to edit description";
+    if (taskEditMode) {
+      description.tabIndex = 0;
+      description.title = "Click to edit description";
+    }
     if (task.description) {
       description.textContent = task.description;
     } else {
@@ -697,16 +729,18 @@ function renderTasks() {
 
     const dueDate = createDueDateElement(task);
     if (dueDate) {
-      dueDate.classList.add("editable-task-field");
+      if (taskEditMode) dueDate.classList.add("editable-task-field");
       dueDate.dataset.taskId = task.id;
       dueDate.dataset.taskField = "dueDate";
       dueDate.dataset.currentValue = task.dueDate || "";
-      dueDate.tabIndex = 0;
-      dueDate.title = "Click to edit due date";
+      if (taskEditMode) {
+        dueDate.tabIndex = 0;
+        dueDate.title = "Click to edit due date";
+      }
       meta.append(dueDate);
     } else {
       const addDueDateButton = document.createElement("button");
-      addDueDateButton.className = "add-due-date";
+      addDueDateButton.className = `add-due-date${taskEditMode ? " editable-task-field" : ""}`;
       addDueDateButton.type = "button";
       addDueDateButton.dataset.taskId = task.id;
       addDueDateButton.dataset.taskField = "dueDate";
@@ -750,7 +784,21 @@ function renderTasks() {
     deleteButton.dataset.taskId = task.id;
     deleteButton.textContent = "Delete task";
 
-    actionMenu.append(deleteButton);
+    const editButton = document.createElement("button");
+    editButton.className = "edit-task";
+    editButton.type = "button";
+    editButton.dataset.taskId = task.id;
+    editButton.setAttribute("aria-pressed", String(taskEditMode));
+    editButton.textContent = taskEditMode ? "Done editing" : "Edit task";
+
+    const stepDeleteButton = document.createElement("button");
+    stepDeleteButton.className = "toggle-delete-steps";
+    stepDeleteButton.type = "button";
+    stepDeleteButton.dataset.taskId = task.id;
+    stepDeleteButton.setAttribute("aria-pressed", String(stepDeleteMode));
+    stepDeleteButton.textContent = stepDeleteMode ? "Done deleting steps" : "Delete step";
+
+    actionMenu.append(editButton, stepDeleteButton, deleteButton);
     menuContainer.append(menuButton, actionMenu);
     body.append(titleRow, menuContainer);
     body.append(meta);
@@ -781,6 +829,17 @@ function renderTasks() {
       const stepRow = document.createElement("div");
       stepRow.className = "checklist-row";
       stepRow.append(label);
+      if (stepDeleteMode) {
+        const removeStepButton = document.createElement("button");
+        removeStepButton.className = "delete-step";
+        removeStepButton.type = "button";
+        removeStepButton.dataset.taskId = task.id;
+        removeStepButton.dataset.stepIndex = String(index);
+        removeStepButton.setAttribute("aria-label", `Delete step: ${step.text}`);
+        removeStepButton.title = "Delete step";
+        removeStepButton.textContent = "🗑";
+        stepRow.append(removeStepButton);
+      }
       checklist.append(stepRow);
     }
 
@@ -908,6 +967,8 @@ export {
   deleteTask,
   deleteTaskStep,
   toggleTaskMenu,
+  toggleTaskEditMode,
+  toggleStepDeleteMode,
   toggleSortMenu,
   setTaskSort,
   setTaskView,
