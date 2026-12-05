@@ -23,7 +23,7 @@ function getFormData(formElem) {
 }
 
 function addNewCategory(data) {
-  const obj = new Category(data.category, data.description, "▦");
+  const obj = new Category(data.category, data.description, data.icon || "▦");
   const categories = getCatFromLocalStorage();
   categories.push(obj);
   saveCatToLocalStorage(categories);

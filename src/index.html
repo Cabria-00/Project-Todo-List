@@ -54,7 +54,7 @@
           <span class="note-sparkle">✳</span>
           <p>Small steps add up.<br /><strong>You’re doing great.</strong></p>
           <div class="note-progress"><span></span></div>
-          <small>3 of 7 tasks complete today</small>
+          <small>0 of 0 tasks due today complete</small>
         </div>
         <div class="profile">
           <div class="avatar" aria-hidden="true">H</div>
@@ -103,21 +103,41 @@
 
           <div class="toolbar">
             <div class="view-tabs" aria-label="Task view">
-              <button class="view-tab active" type="button">
+              <button class="view-tab active" data-view="all" type="button">
                 All tasks <span>4</span></button
-              ><button class="view-tab" type="button">Upcoming</button
-              ><button class="view-tab" type="button">Completed</button>
+              ><button class="view-tab" data-view="upcoming" type="button">Upcoming</button
+              ><button class="view-tab" data-view="completed" type="button">Completed</button>
             </div>
-            <button class="sort-button" type="button">
-              <span>☷</span> Sort: Due date <span>⌄</span>
-            </button>
+            <div class="sort-control">
+              <button
+                class="sort-button"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+              >
+                <span>☷</span> Sort: <span class="sort-label">Due date</span>
+                <span>⌄</span>
+              </button>
+              <div class="sort-menu" role="menu" hidden>
+                <button type="button" role="menuitem" data-sort="dueDate">
+                  Due date (soonest)
+                </button>
+                <button type="button" role="menuitem" data-sort="priority">
+                  Priority (high to low)
+                </button>
+                <button type="button" role="menuitem" data-sort="title">
+                  Task name (A–Z)
+                </button>
+              </div>
+            </div>
           </div>
 
           <div class="task-list">
-            <article class="task-card">
+            <!-- <article class="task-card">
               <label class="task-check"
                 ><input
                   type="checkbox"
+                  data-task-id="task-1"
                   aria-label="Mark Prepare sales report complete" /><span></span
               ></label>
               <div class="task-body">
@@ -155,7 +175,7 @@
               >
                 •••
               </button>
-            </article>
+            </article> -->
 
             <!-- <article class="task-card">
               <label class="task-check"
@@ -195,10 +215,11 @@
               </button>
             </article> -->
 
-            <article class="task-card compact-card">
+            <!-- <article class="task-card compact-card">
               <label class="task-check"
                 ><input
                   type="checkbox"
+                  data-task-id="task-3"
                   aria-label="Mark Update project timeline complete" /><span></span
               ></label>
               <div class="task-body">
@@ -212,11 +233,7 @@
                   ><span class="checklist-count">▤ 0 steps</span>
                 </div>
                 <div class="checklist">
-                  <button
-                    class="add-step"
-                    type="button"
-                    data-task-id="task-3"
-                  >
+                  <button class="add-step" type="button" data-task-id="task-3">
                     ＋ Add a step
                   </button>
                 </div>
@@ -228,7 +245,7 @@
               >
                 •••
               </button>
-            </article>
+            </article> -->
           </div>
 
           <button class="bottom-add" type="button">

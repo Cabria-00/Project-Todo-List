@@ -2,6 +2,8 @@ import "./styles.css";
 import "./form/showForm.js";
 import {
   renderCategories,
+  editCategoryIcon,
+  editCategoryName,
   updatePageTitle,
   updateBreadcrumb,
   updateDate,
@@ -12,6 +14,16 @@ import {
   deleteCategory,
   setCompleted,
   updateChecklistCount,
+  updateTodayProgress,
+  updateTaskCompletion,
+  updateChecklistCompletion,
+  setTaskView,
+  toggleTaskMenu,
+  editTaskField,
+  deleteTask,
+  deleteTaskStep,
+  toggleSortMenu,
+  setTaskSort,
 } from "./render/render.js";
 import { showForm } from "./form/showForm.js";
 import { categoryNav, categoryEditToggle, main } from "./DOM-elem/elem.js";
@@ -20,6 +32,32 @@ const taskContainer = main.querySelector(".task-list");
 
 renderCategories();
 updateDate();
+renderTasks();
+
+main.querySelector(".view-tabs").addEventListener("click", (e) => {
+  const viewTab = e.target.closest(".view-tab");
+  if (!viewTab) return;
+  setTaskView(viewTab.dataset.view);
+});
+
+main.querySelector(".sort-control").addEventListener("click", (e) => {
+  if (e.target.closest(".sort-button")) {
+    toggleSortMenu();
+    return;
+  }
+
+  const sortOption = e.target.closest(".sort-menu [data-sort]");
+  if (sortOption) {
+    setTaskSort(sortOption.dataset.sort);
+  }
+});
+
+document.addEventListener("click", (e) => {
+  const sortButton = main.querySelector(".sort-button");
+  if (!e.target.closest(".sort-control") && sortButton.getAttribute("aria-expanded") === "true") {
+    toggleSortMenu();
+  }
+});
 
 categoryEditToggle.addEventListener("click", () => {
   toggleCategoryEditMode();
@@ -34,6 +72,14 @@ categoryEditToggle.addEventListener("click", () => {
     ? "Finish editing categories"
     : "Edit categories";
 }); // AI made
+
+categoryNav.addEventListener("keydown", (e) => {
+  const categoryIcon = e.target.closest(".category-icon-editable");
+  if (!categoryIcon || !["Enter", " "].includes(e.key)) return;
+
+  e.preventDefault();
+  editCategoryIcon(categoryIcon);
+});
 
 categoryNav.addEventListener("click", (e) => {
   const target = e.target;
@@ -66,7 +112,23 @@ categoryNav.addEventListener("click", (e) => {
     return;
   } // AI Made
 
-  const categoryElem = target.closest(".category-link");
+  if (categoryNav.classList.contains("is-editing")) {
+    const categoryIcon = target.closest(".category-icon-editable");
+    if (categoryIcon) {
+      e.preventDefault();
+      editCategoryIcon(categoryIcon);
+      return;
+    }
+
+    const categoryNameElement = target.closest(".category-name-editable");
+    if (categoryNameElement) {
+      e.preventDefault();
+      editCategoryName(categoryNameElement);
+    }
+    return;
+  }
+
+  const categoryElem = target.closest("a.category-link");
   const categoryName =
     categoryElem?.querySelector(".category-name").textContent;
 
@@ -79,13 +141,63 @@ categoryNav.addEventListener("click", (e) => {
   renderTasks();
 });
 
+taskContainer.addEventListener("keydown", (e) => {
+  const editableTaskField = e.target.closest(
+    ".editable-task-field, .add-due-date",
+  );
+  if (!editableTaskField || !["Enter", " "].includes(e.key)) return;
+
+  e.preventDefault();
+  editTaskField(editableTaskField);
+});
+
 taskContainer.addEventListener("click", (e) => {
   const target = e.target;
+  const editableTaskField = target.closest(
+    ".editable-task-field, .add-due-date",
+  );
+  if (editableTaskField) {
+    editTaskField(editableTaskField);
+    return;
+  }
+
+  const addStepButton = target.closest(".add-step");
+  if (addStepButton) {
+    showForm(addStepButton);
+    return;
+  }
+
+  const taskMenuButton = target.closest(".task-menu");
+  if (taskMenuButton) {
+    toggleTaskMenu(taskMenuButton.dataset.taskId);
+    return;
+  }
+
+  const deleteTaskButton = target.closest(".delete-task");
+  if (deleteTaskButton) {
+    deleteTask(deleteTaskButton.dataset.taskId);
+    return;
+  }
+
+  const deleteStepButton = target.closest(".delete-step");
+  if (deleteStepButton) {
+    deleteTaskStep(deleteStepButton);
+  }
+});
+
+taskContainer.addEventListener("change", (e) => {
+  const target = e.target;
+  if (!(target instanceof HTMLInputElement) || target.type !== "checkbox") return;
 
   setCompleted(target);
   updateChecklistCount(target);
 
-  if (target.closest(".add-step")) {
-    showForm(target);
+  const taskWasUpdated =
+    updateTaskCompletion(target) || updateChecklistCompletion(target);
+
+  if (taskWasUpdated) {
+    renderTasks();
+  } else {
+    updateTodayProgress();
   }
 });

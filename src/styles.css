@@ -133,6 +133,29 @@ button {
   text-align: center;
   font-size: 17px;
 }
+.category-icon-editable {
+  cursor: pointer;
+}
+.category-icon-select {
+  min-width: 90px;
+  max-width: 135px;
+  padding: 4px;
+  border: 1px solid #dce4dc;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 10px;
+}
+.category-name-editable {
+  cursor: text;
+}
+.category-name-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 6px;
+  border: 1px solid #dce4dc;
+  border-radius: 5px;
+  font-size: 11px;
+}
 .work-icon {
   color: #698771;
 }
@@ -195,7 +218,7 @@ button {
 }
 .note-progress span {
   display: block;
-  width: 43%;
+  width: 0%;
   height: 100%;
   border-radius: inherit;
   background: #77957d;
@@ -386,10 +409,50 @@ button {
   color: #68816e;
   font-size: 9px;
 }
-.sort-button {
+.sort-control {
+  position: relative;
   margin-bottom: 7px;
+}
+.sort-button {
+  margin: 0;
+  padding: 5px 0 5px 8px;
   border: 0;
   background: transparent;
+  color: #778279;
+  font-size: 10px;
+  cursor: pointer;
+}
+.sort-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 5;
+  width: 170px;
+  padding: 5px;
+  display: grid;
+  gap: 2px;
+  border: 1px solid #e9ede7;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 5px 16px #26382d1a;
+}
+.sort-menu[hidden] {
+  display: none;
+}
+.sort-menu button {
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #536057;
+  text-align: left;
+  font-size: 10px;
+  cursor: pointer;
+}
+.sort-menu button:hover,
+.sort-menu button.selected {
+  background: #f0f4ef;
+  color: #46634f;
 }
 .sort-button span:first-child {
   margin-right: 5px;
@@ -407,7 +470,7 @@ button {
   position: relative;
   padding: 18px 18px 15px;
   display: grid;
-  grid-template-columns: 17px minmax(0, 1fr) 20px;
+  grid-template-columns: 17px minmax(0, 1fr);
   align-items: start;
   gap: 13px;
   border: 1px solid #e9ede7;
@@ -458,6 +521,27 @@ button {
   align-items: center;
   gap: 10px;
 }
+.task-body {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+.task-body > .task-title-row {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.task-body > .task-menu-container {
+  grid-column: 2;
+  grid-row: 1;
+  margin-left: 0;
+}
+.task-body > .task-description,
+.task-body > .task-meta,
+.task-body > .checklist {
+  grid-column: 1 / -1;
+}
 .task-title-row h2 {
   margin: 0;
   color: #405047;
@@ -487,9 +571,56 @@ button {
   color: #9aa29b;
   font-size: 10px;
 }
+.editable-task-field {
+  cursor: text;
+}
+.priority.editable-task-field,
+.due-date.editable-task-field {
+  cursor: pointer;
+}
+.task-description-placeholder {
+  color: #a8b0a9;
+  font-style: italic;
+}
+.add-due-date {
+  padding: 3px 6px;
+  border: 1px dashed #d7ded6;
+  border-radius: 5px;
+  background: transparent;
+  color: #8f9990;
+  font-size: 9px;
+  cursor: pointer;
+}
+.task-inline-editor {
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid #dce4dc;
+  border-radius: 5px;
+  background: #fff;
+  color: #405047;
+  font: inherit;
+  font-size: 11px;
+}
+.task-title-inline-editor {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+}
+.task-description-inline-editor {
+  width: 100%;
+  resize: vertical;
+}
+.task-date-inline-editor {
+  max-width: 155px;
+}
+.task-priority-inline-editor {
+  max-width: 110px;
+}
 .task-meta {
+  width: 100%;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   color: #9da69e;
   font-size: 9px;
@@ -510,11 +641,99 @@ button {
 .checklist-count {
   color: #8f9990;
 }
+.task-menu-container {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+}
 .task-menu {
   padding: 0;
   color: #a5ada6;
   font-size: 13px;
   letter-spacing: 1px;
+}
+.task-action-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  width: 128px;
+  padding: 5px;
+  display: grid;
+  gap: 3px;
+  border: 1px solid #e9ede7;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 5px 16px #26382d1a;
+}
+.task-action-menu[hidden] {
+  display: none;
+}
+.task-action-menu button {
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #536057;
+  text-align: left;
+  font-size: 11px;
+  cursor: pointer;
+}
+.task-action-menu button:hover {
+  background: #f3f6f2;
+}
+.task-action-menu .delete-task {
+  color: #b45b52;
+}
+.task-edit-title,
+.task-edit-description,
+.task-edit-due-date,
+.task-edit-priority {
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #dce4dc;
+  border-radius: 5px;
+  background: #fff;
+  color: #405047;
+  font: inherit;
+  font-size: 11px;
+}
+.task-title-row .task-edit-title {
+  flex: 1;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+}
+.task-edit-priority {
+  flex: 0 0 105px;
+}
+.task-edit-description {
+  width: 100%;
+  resize: vertical;
+}
+.task-edit-due-date {
+  max-width: 155px;
+}
+.task-edit-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 12px;
+}
+.task-edit-actions button {
+  padding: 6px 10px;
+  border: 1px solid #dce4dc;
+  border-radius: 5px;
+  background: #fff;
+  color: #536057;
+  font-size: 10px;
+  cursor: pointer;
+}
+.task-edit-actions .task-save {
+  border-color: #52745f;
+  background: #52745f;
+  color: #fff;
+}
+.task-edit-actions button:hover {
+  filter: brightness(0.97);
 }
 .checklist {
   margin: 14px 0 0;
@@ -522,6 +741,16 @@ button {
   display: grid;
   gap: 10px;
   border-top: 1px solid #f0f2ee;
+}
+.checklist-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.checklist-row .checklist-item {
+  flex: 1;
+  min-width: 0;
 }
 .checklist-item {
   display: flex;
@@ -533,6 +762,21 @@ button {
 }
 .checklist-item.completed {
   color: #adb4ad;
+}
+.delete-step {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #b45b52;
+  font-size: 11px;
+  cursor: pointer;
+}
+.delete-step:hover,
+.delete-step:focus-visible {
+  background: #faeeec;
 }
 .small-check {
   width: 13px;
@@ -752,7 +996,7 @@ a:focus-visible {
   }
   .task-card {
     padding: 15px 11px;
-    grid-template-columns: 16px minmax(0, 1fr) 15px;
+    grid-template-columns: 16px minmax(0, 1fr);
     gap: 9px;
   }
   .task-title-row {

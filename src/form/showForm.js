@@ -13,9 +13,14 @@ import {
 } from "../data/process-data.js";
 import showDialog from "../dialog/dialog.js";
 import { categories, tasks } from "../data/data.js";
-import { renderCategoryOptions } from "../render/render.js";
+import {
+  renderCategoryOptions,
+  renderCategoryIconOptions,
+} from "../render/render.js";
 
 const secondAddTaskBtn = main.querySelector(".bottom-add");
+const formTransitionDuration = 300;
+let formSwitchTimer;
 
 newTaskBtn.addEventListener("click", (e) => {
   const target = e.target;
@@ -33,40 +38,79 @@ newCatBtn.addEventListener("click", (e) => {
 });
 
 function showForm(target) {
-  const formIsOpen = formContainer.classList.contains("is-open");
+  const trigger = target.closest("button");
+  if (!trigger) return;
 
-  if (formIsOpen) {
-    formContainer.classList.add("is-closed");
-    formContainer.classList.remove("is-open");
+  const requestedFormId = getFormId(trigger);
+  if (!requestedFormId) return;
+
+  const formIsOpen = formContainer.classList.contains("is-open");
+  const currentFormId = formContainer.querySelector("form")?.id;
+
+  if (formSwitchTimer) {
+    clearTimeout(formSwitchTimer);
+    formSwitchTimer = null;
+  }
+
+  if (formIsOpen && currentFormId === requestedFormId) {
+    closeFormContainer();
     return;
   }
 
+  if (formIsOpen && currentFormId !== requestedFormId) {
+    closeFormContainer();
+    formSwitchTimer = setTimeout(() => {
+      formSwitchTimer = null;
+      openFormContainer(trigger);
+    }, formTransitionDuration);
+    return;
+  }
+
+  openFormContainer(trigger);
+}
+
+function closeFormContainer() {
+  if (formSwitchTimer) {
+    clearTimeout(formSwitchTimer);
+    formSwitchTimer = null;
+  }
+
+  formContainer.classList.add("is-closed");
+  formContainer.classList.remove("is-open");
+}
+
+function openFormContainer(trigger) {
   formContainer.classList.remove("is-closed");
+  renderForm(trigger);
   formContainer.classList.add("is-open");
-  renderForm(target);
+}
+
+function getFormId(target) {
+  if (target.matches(".primary-button, .bottom-add")) return "task-form";
+  if (target.matches(".add-category")) return "new-category-form";
+  if (target.matches(".add-step")) return "add-step-form";
+  return null;
 }
 
 function renderForm(target) {
-  let html;
+  const formId = getFormId(target);
+  const html = {
+    "task-form": forms.newTask,
+    "new-category-form": forms.newCategory,
+    "add-step-form": forms.addStep,
+  }[formId];
 
-  if (target.classList.contains("primary-button")) {
-    html = forms.newTask;
-  } else if (target.classList.contains("add-category")) {
-    html = forms.newCategory;
-  } else if (target.classList.contains("add-step")) {
-    html = forms.addStep;
-  } else {
-    return;
-  }
+  if (!html) return;
 
   formContainer.innerHTML = html;
 
-  if (target.classList.contains("primary-button")) {
+  if (formId === "task-form") {
     renderCategoryOptions();
-  } else if (target.closest(".add-step")) {
-    const addStepButton = target.closest(".add-step");
+  } else if (formId === "new-category-form") {
+    renderCategoryIconOptions();
+  } else if (formId === "add-step-form") {
     formContainer.querySelector('[name="taskId"]').value =
-      addStepButton.dataset.taskId;
+      target.dataset.taskId;
   }
 
   addListenersToForm();
@@ -91,16 +135,12 @@ function addListenersToForm() {
     } else if (isAddStepFormOpen) {
       const stepWasAdded = addNewStep(data);
       if (stepWasAdded) {
-        formContainer.classList.add("is-closed");
-        formContainer.classList.remove("is-open");
-      } // AI added
+        closeFormContainer();
+      } // AI add
     }
   });
 
-  closeBtn.addEventListener("click", () => {
-    formContainer.classList.add("is-closed");
-    formContainer.classList.remove("is-open");
-  });
+  closeBtn.addEventListener("click", closeFormContainer);
 }
 
 export { showForm };

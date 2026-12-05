@@ -15,7 +15,9 @@ function getCatFromLocalStorage() {
 
 function getTasksFromLocalStorage() {
   const saved = window.localStorage.getItem("tasks");
-  return saved ? JSON.parse(saved) : [];
+  return saved === null
+    ? JSON.parse(JSON.stringify(tasks))
+    : JSON.parse(saved);
 }
 
 export {

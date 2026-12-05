@@ -4,6 +4,19 @@ const enumPriority = Object.freeze({
   low: "Low",
 });
 
+const enumCategoryIcons = Object.freeze({
+  Grid: "▦",
+  Heart: "♡",
+  Sparkle: "✳",
+  Circle: "◌",
+  Sun: "☼",
+  Flag: "⚑",
+  Leaf: "♧",
+  Star: "☆",
+  Rocket: "🚀",
+  Flex: "💪",
+});
+
 const enumStatus = Object.freeze({
   notStarted: "Not started",
   started: "Started",
@@ -15,18 +28,21 @@ const forms = Object.freeze({
   newCategory: `<form id="new-category-form">
         <h2>New Category</h2>
 
-        <label for="category">Category name</label>
+        <label for="category-name">Category name</label>
         <input
-          id="category"
+          id="category-name"
           name="category"
           type="text"
           placeholder="e.g. Work"
           required
         />
 
-        <label for="category">Description</label>
+        <label for="category-icon-select">Category icon</label>
+        <select id="category-icon-select" name="icon" required></select>
+
+        <label for="category-description">Description</label>
         <textarea
-          id="category"
+          id="category-description"
           name="description"
           rows="3"
           placeholder="Add a few details"
@@ -128,4 +144,4 @@ const forms = Object.freeze({
 `,
 });
 
-export { enumPriority, enumStatus, forms };
+export { enumPriority, enumCategoryIcons, enumStatus, forms };
