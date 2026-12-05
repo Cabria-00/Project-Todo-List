@@ -1,1 +1,119 @@
-<!doctype html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content=#f5f6f2><title>Suru — To-do list</title><script defer src=app.js></script></head><body><div class=app-shell><aside class=sidebar aria-label="To-do list sidebar" style="box-shadow:0 0 10px gray"><a class=logo href=#main aria-label="Daymark home"><span class=logo-icon>s</span><span>Suru</span></a><div class=sidebar-heading><span>YOUR CATEGORIES</span> <button class=icon-button type=button aria-label="Add category" title="Add category">＋</button></div><nav class=category-nav aria-label=Categories><a class="category-link selected" href=#work><span class="category-icon work-icon">▦</span><span>Work</span><span class=category-count>4</span></a></nav><button class=add-category type=button><span>＋</span> Add a category</button><div class=sidebar-note><span class=note-sparkle>✳</span><p>Small steps add up.<br><strong>You’re doing great.</strong><div class=note-progress><span></span></div><small>3 of 7 tasks complete today</small></div><div class=profile><div class=avatar aria-hidden=true>H</div><div><strong>Hi there!</strong><small>Your personal planner</small></div><button class=more-button type=button aria-label="Profile options">•••</button></div></aside><main class=main-area id=main><header class=topbar><div class=breadcrumb>My workspace <span>/</span> <strong>Work</strong></div><div class=top-actions><button class="icon-button search-button" type=button aria-label=Search>⌕</button><button class=today-button type=button>Today <span>⌄</span></button></div></header><section class=page-content aria-labelledby=page-title><div class=page-heading><div><p class=date-label>THURSDAY, NOVEMBER 26<h1 id=page-title>Work <span class=title-emoji>✦</span></h1><p class=page-subtitle>A little progress goes a long way.</div><button class=primary-button type=button><span>＋</span> New task</button></div><div class=toolbar><div class=view-tabs aria-label="Task view"><button class="view-tab active" type=button>All tasks <span>4</span></button><button class=view-tab type=button>Upcoming</button><button class=view-tab type=button>Completed</button></div><button class=sort-button type=button><span>☷</span> Sort: Due date <span>⌄</span></button></div><div class=task-list><article class=task-card><label class=task-check><input type=checkbox aria-label="Mark Prepare sales report complete"><span></span></label><div class=task-body><div class=task-title-row><h2>Prepare sales report</h2><span class="priority high">High</span></div><p class=task-description>Quarterly performance summary for the team meeting.<div class=task-meta><span class="due-date overdue"><span>◷</span> Today</span><span class=meta-divider></span><span class=checklist-count>▤ 1 of 3 steps</span></div><div class=checklist><label class="checklist-item completed"><input type=checkbox checked><span class=small-check></span><span>Create slides</span></label><label class=checklist-item><input type=checkbox><span class=small-check></span><span>Review sales figures</span></label><label class=checklist-item><input type=checkbox><span class=small-check></span><span>Print handouts</span></label><button class=add-step type=button>＋ Add a step</button></div></div><button class=task-menu type=button aria-label="More options for Prepare sales report">•••</button></article><article class="task-card compact-card"><label class=task-check><input type=checkbox aria-label="Mark Update project timeline complete"><span></span></label><div class=task-body><div class=task-title-row><h2>Update project timeline</h2><span class="priority low">Low</span></div><div class=task-meta><span class=due-date><span>◷</span> Dec 2</span><span class=meta-divider></span><span class=checklist-count>▤ 0 steps</span></div></div><button class=task-menu type=button aria-label="More options for Update project timeline">•••</button></article></div><button class=bottom-add type=button><span>＋</span> Add a task</button><div class=inspiration><span>✦</span><p>Focus on one thing at a time.<br><strong>You’ve got this.</strong></p><span class=inspiration-art aria-hidden=true>☼</span></div></section></main></div><div id=form-container><form id=task-form><h2>New task</h2><label for=task-title>Task name</label> <input id=task-title name=title placeholder="e.g. Prepare sales report" required> <label for=task-description>Description</label> <textarea id=task-description name=description rows=3 placeholder="Add a few details"></textarea> <label for=task-category>Category</label> <select id=task-category name=categoryId required><option value>Choose a category<option value=work>Work<option value=family>Family<option value=hobbies>Hobbies<option value=personal>Personal</select> <label for=task-priority>Priority</label> <select id=task-priority name=priority><option value=low>Low<option value=medium selected>Medium<option value=high>High</select> <label for=task-due-date>Due date</label> <input id=task-due-date name=dueDate type=date><fieldset><legend>Checklist steps</legend><label for=step-1>Step 1</label> <input id=step-1 name=steps[] placeholder="e.g. Review sales figures"> <label for=step-2>Step 2</label> <input id=step-2 name=steps[] placeholder="Add another step"> <label for=step-3>Step 3</label> <input id=step-3 name=steps[] placeholder="Add another step"></fieldset><label><input name=completed type=checkbox value=true> Mark as complete</label> <button type=submit id=formSubmit>Save task</button> <button type=reset id=formReset>Clear form</button></form></div></body></html>
+<!doctype html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1.0"><meta name=theme-color content=#f5f6f2><title>Suru — To-do list</title></head><body>
+    <div class=app-shell>
+      <aside class=sidebar aria-label="To-do list sidebar" style="box-shadow:0 0 10px gray">
+        <a class=logo href=#main aria-label="Suru home"><span class=logo-icon>s</span><span>Suru</span></a>
+
+        <div class=sidebar-heading>
+          <span>YOUR CATEGORIES</span>
+          <button class="icon-button category-edit-toggle" type=button aria-label="Edit categories" title="Edit categories">
+            Edit
+          </button>
+        </div>
+        <nav class=category-nav aria-label=Categories>
+          <a class="category-link selected" href=#work><span class="category-icon work-icon">▦</span><span>Work</span><span class=category-count>4</span></a>
+          
+        </nav>
+
+        <button class=add-category type=button>
+          <span>＋</span> Add a category
+        </button>
+        <div class=sidebar-note>
+          <span class=note-sparkle>✳</span>
+          <p>Small steps add up.<br><strong>You’re doing great.</strong></p>
+          <div class=note-progress><span></span></div>
+          <small>0 of 0 tasks due today complete</small>
+        </div>
+        <div class=profile>
+          <div class=avatar aria-hidden=true>H</div>
+          <div>
+            <strong>Hi there!</strong><small>Your personal planner</small>
+          </div>
+          <button class=more-button type=button aria-label="Profile options">
+            •••
+          </button>
+        </div>
+      </aside>
+
+      <main class=main-area id=main>
+        <header class=topbar>
+          <div class=breadcrumb>
+            My workspace <span>/</span> <strong>Work</strong>
+          </div>
+          <div class=top-actions>
+            <button class="icon-button search-button" type=button aria-label=Search>
+              ⌕</button><button class=today-button type=button>
+              Today <span>⌄</span>
+            </button>
+          </div>
+        </header>
+
+        <section class=page-content aria-labelledby=page-title>
+          <div class=page-heading>
+            <div>
+              <p class=date-label>></p>
+              <h1 id=page-title>
+                Let's do our best today! <span class=title-emoji>✦</span>
+              </h1>
+              <p class=page-subtitle>A little progress goes a long way.</p>
+            </div>
+            <button class=primary-button type=button>
+              <span>＋</span> New task
+            </button>
+          </div>
+
+          <div class=toolbar>
+            <div class=view-tabs aria-label="Task view">
+              <button class="view-tab active" data-view=all type=button>
+                All tasks <span class=view-count>0</span></button><button class=view-tab data-view=upcoming type=button>
+                Upcoming</button><button class=view-tab data-view=completed type=button>
+                Completed
+              </button>
+            </div>
+            <div class=sort-control>
+              <button class=sort-button type=button aria-haspopup=menu aria-expanded=false>
+                <span>☷</span> Sort: <span class=sort-label>Due date</span>
+                <span>⌄</span>
+              </button>
+              <div class=sort-menu role=menu hidden>
+                <button type=button role=menuitem data-sort=dueDate>
+                  Due date (soonest)
+                </button>
+                <button type=button role=menuitem data-sort=priority>
+                  Priority (high to low)
+                </button>
+                <button type=button role=menuitem data-sort=title>
+                  Task name (A–Z)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class=task-list>
+            
+
+            
+
+            
+          </div>
+
+          <button class=bottom-add type=button>
+            <span>＋</span> Add a task
+          </button>
+          <div class=inspiration>
+            <span>✦</span>
+            <p>
+              Focus on one thing at a time.<br><strong>You’ve got this.</strong>
+            </p>
+            <span class=inspiration-art aria-hidden=true>☼</span>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id=form-container>
+      
+
+      
+    </div>
+  
+
+</body></html>
